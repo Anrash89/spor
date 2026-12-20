@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#111827">
 <title>Кого отменяем? • Гонки шариков</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%231b273b'/%3E%3Ccircle cx='32' cy='32' r='21' fill='%23ff784f'/%3E%3Ccircle cx='26' cy='23' r='6' fill='%23fff2d6'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="./garage.css?v=5">
+<link rel="stylesheet" href="./garage-v6.css">
 </head>
 <body>
 <header class="mast"><div class="brand"><svg width="29" height="29" viewBox="0 0 29 29" aria-hidden="true"><rect width="29" height="29" rx="6" fill="currentColor"/><circle cx="14.5" cy="14.5" r="8" fill="#121b2c"/><circle cx="12" cy="11.5" r="2" fill="#fff0d6"/></svg><span>БЮРО СЛУЧАЙНЫХ РЕШЕНИЙ</span></div><span class="edition">ВЫПУСК № 01 <i></i> 3D</span></header>
@@ -23,7 +23,7 @@
 </aside>
 <section id="stage" class="stage" aria-label="Гоночная трасса">
 <canvas id="canvas" aria-label="Трёхмерная трасса"></canvas>
-<header class="board"><div><div class="label"><i></i><span id="status">Боксы</span></div><output id="timer" class="timer" aria-label="Время гонки">00.00</output></div><button id="full" aria-pressed="false" class="full" type="button" title="На весь экран"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><span>Весь экран</span></button></header>
+<header class="board"><div><div class="label"><i></i><span id="status">Боксы</span></div><output id="timer" class="timer" aria-label="Время гонки">00.00</output></div><div class="view-actions"><button id="cameraMode" class="full camera-mode" type="button" aria-pressed="false" title="Показать всю трассу"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3"/><path d="M8 6l1-2h6l1 2"/></svg><span>Вся трасса</span></button><button id="full" aria-pressed="false" class="full" type="button" title="На весь экран"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><span>Весь экран</span></button></div></header>
 <div id="notice" class="notice" role="status" hidden></div>
 <div id="result" class="result" hidden><div class="label">ПЕРВЫМ НА ФИНИШЕ</div><strong id="winner"></strong><button id="again" type="button">Ещё заезд <span aria-hidden="true">↗</span></button></div>
 <footer class="score"><div class="leader"><span id="legend">Порядок старта</span><div id="ranking" aria-label="Первые участники"></div></div></footer>
@@ -32,6 +32,6 @@
 <footer class="credits">Решение принято шариками. Претензии к гравитации.</footer>
 </main>
 <dialog id="batchDialog"><form id="batchForm"><div class="section"><h2>Добавить списком</h2><button id="closeDialog" class="close" type="button" aria-label="Закрыть">×</button></div><label for="batchInput">По одному имени на строку</label><textarea id="batchInput" rows="7" placeholder="Анна&#10;Борис&#10;Вика"></textarea><p id="batchFeedback" class="feedback" role="status"></p><button class="primary" type="submit">Добавить участников</button></form></dialog>
-<script type="module" src="./arena-v5/garage.js?v=5"></script>
+<script type="module" src="./arena-v6/garage.js"></script>
 </body>
 </html>
