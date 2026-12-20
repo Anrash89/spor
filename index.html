@@ -2,7 +2,7 @@
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e9e3d2"><meta name="description" content="Кого отменяем? Трёхмерная гонка шариков. Напиши имена и смотри, кто доберётся первым.">
-<title>Кого отменяем?</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="otmena.css?v=3"><script type="module" src="arena/otmena.js?v=3"></script>
+<title>Кого отменяем?</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="otmena.css?v=4"><script type="module" src="arena-v4/otmena.js?v=4"></script>
 </head><body>
 <div class="sheet">
 <header><a class="brand" href="./" aria-label="На главную"><i aria-hidden="true"></i> БЮРО ОТМЕНЫ</a><span class="issue">ВЫПУСК № 03 / 3D</span><button type="button" class="bare" id="sound" aria-label="Включить звук" aria-pressed="false">Звук: выкл.</button></header>
@@ -27,7 +27,7 @@
  <div class="scene" id="scene">
   <canvas id="world" aria-label="Трёхмерная трасса с шариками"></canvas><div class="labels" id="labels" aria-hidden="true"></div>
   <div id="countdown" hidden aria-hidden="true"></div>
-  <div class="score" id="score" hidden aria-hidden="true"></div>
+  <div class="score" id="score" hidden aria-hidden="true"></div><div class="cue" id="cue" hidden aria-hidden="true"></div>
   <div class="sheetResult" id="result" hidden><div class="ticket">
    <div class="ticketHead">БЮРО ОТМЕНЫ <small>ПРОТОКОЛ ЗАКРЫТ</small></div>
    <div class="stamp">ОТМЕНА</div><h2 id="winner"></h2><p id="summary"></p>
