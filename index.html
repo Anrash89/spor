@@ -1,43 +1,37 @@
 <!doctype html>
-<html lang="ru"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#e9e3d2"><meta name="description" content="Кого отменяем? Трёхмерная гонка шариков. Напиши имена и смотри, кто доберётся первым.">
-<title>Кого отменяем?</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="otmena.css?v=4"><script type="module" src="arena-v4/otmena.js?v=4"></script>
-</head><body>
-<div class="sheet">
-<header><a class="brand" href="./" aria-label="На главную"><i aria-hidden="true"></i> БЮРО ОТМЕНЫ</a><span class="issue">ВЫПУСК № 03 / 3D</span><button type="button" class="bare" id="sound" aria-label="Включить звук" aria-pressed="false">Звук: выкл.</button></header>
-<main>
-<section class="ballot" aria-labelledby="heading">
- <div class="overline"><span>ПРОТОКОЛ ЗАЕЗДА</span> <b>001—∞</b></div>
- <h1 id="heading">Кого <br>отменяем<span>?</span></h1>
- <p class="lead">Запиши кандидатов и пусти их по трассе. Кто придёт первым, того и отменяем. Понарошку.</p>
- <label for="names">Кандидаты <small id="count">6 / 24</small></label>
- <textarea id="names" rows="6" spellcheck="false" maxlength="1050" aria-describedby="hint error">Понедельник
-Будильник
-Дедлайн
-Бывший
-Голосовые
-Спойлеры</textarea>
- <p id="hint">Имена через запятую или с новой строки.</p>
- <p id="error" role="alert"></p>
- <button type="button" id="launch" class="launch"><span>Запустить</span><span aria-hidden="true">→</span></button>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<title>Кого отменяем? • Гонки шариков</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%231b273b'/%3E%3Ccircle cx='32' cy='32' r='21' fill='%23ff784f'/%3E%3Ccircle cx='26' cy='23' r='6' fill='%23fff2d6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./garage.css?v=5">
+</head>
+<body>
+<header class="mast"><div class="brand"><svg width="29" height="29" viewBox="0 0 29 29" aria-hidden="true"><rect width="29" height="29" rx="6" fill="currentColor"/><circle cx="14.5" cy="14.5" r="8" fill="#121b2c"/><circle cx="12" cy="11.5" r="2" fill="#fff0d6"/></svg><span>БЮРО СЛУЧАЙНЫХ РЕШЕНИЙ</span></div><span class="edition">ВЫПУСК № 01 <i></i> 3D</span></header>
+<main class="shell">
+<div class="intro"><h1>Кого отменяем<span>?</span></h1><p>Запишите претендентов. Дальше решают шарики.</p></div>
+<div class="layout">
+<aside class="pit" aria-label="Участники гонки">
+<div class="section"><h2>Участники</h2><output id="count" title="Количество участников">0 / 24</output></div>
+<form id="addForm" class="add"><label class="sr" for="entry">Имя участника</label><input id="entry" placeholder="Имя или вариант" maxlength="36" autocomplete="off" enterkeyhint="done"><button class="add-btn" aria-label="Добавить участника" title="Добавить участника">+</button></form>
+<p id="feedback" class="feedback" role="status"></p>
+<div id="entries" class="entries" aria-label="Список участников"></div>
+<div class="list-tools"><button id="batch" type="button">Вставить несколько</button><button id="examples" type="button">Пример</button></div>
+<div class="actions"><button id="start" type="button">Запустить гонку <span aria-hidden="true">▶</span></button><button id="reset" type="button" hidden>↶ К старту</button></div>
+</aside>
+<section id="stage" class="stage" aria-label="Гоночная трасса">
+<canvas id="canvas" aria-label="Трёхмерная трасса"></canvas>
+<header class="board"><div><div class="label"><i></i><span id="status">Боксы</span></div><output id="timer" class="timer" aria-label="Время гонки">00.00</output></div><button id="full" aria-pressed="false" class="full" type="button" title="На весь экран"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><span>Весь экран</span></button></header>
+<div id="notice" class="notice" role="status" hidden></div>
+<div id="result" class="result" hidden><div class="label">ПЕРВЫМ НА ФИНИШЕ</div><strong id="winner"></strong><button id="again" type="button">Ещё заезд <span aria-hidden="true">↗</span></button></div>
+<footer class="score"><div class="leader"><span id="legend">Порядок старта</span><div id="ranking" aria-label="Первые участники"></div></div></footer>
 </section>
-<section class="screen" id="stage" aria-label="Игровая арена">
- <div class="screenhead"><div><i id="signal"></i> <strong id="status">НА СТАРТЕ</strong></div><b id="clock">00.0</b><button type="button" id="viewMode" class="bare" aria-pressed="false">Вся трасса</button></div>
- <div class="scene" id="scene">
-  <canvas id="world" aria-label="Трёхмерная трасса с шариками"></canvas><div class="labels" id="labels" aria-hidden="true"></div>
-  <div id="countdown" hidden aria-hidden="true"></div>
-  <div class="score" id="score" hidden aria-hidden="true"></div><div class="cue" id="cue" hidden aria-hidden="true"></div>
-  <div class="sheetResult" id="result" hidden><div class="ticket">
-   <div class="ticketHead">БЮРО ОТМЕНЫ <small>ПРОТОКОЛ ЗАКРЫТ</small></div>
-   <div class="stamp">ОТМЕНА</div><h2 id="winner"></h2><p id="summary"></p>
-   <div class="ticketActions"><button type="button" id="again">Ещё заезд ↗</button><button type="button" id="edit">Новый список</button></div>
-   </div></div>
- </div>
- <div class="screenfoot"><span id="route">Маршрут</span><button type="button" id="pause" class="bare" hidden>Пауза</button><button type="button" id="stop" class="bare" hidden>Сбросить</button></div>
- <div class="progress" role="presentation"><i id="progress"></i></div>
- <div id="announce" class="sr" aria-live="polite"></div>
-</section>
+</div>
+<footer class="credits">Решение принято шариками. Претензии к гравитации.</footer>
 </main>
-<footer><span>Независимо от результата, все остаются друзьями.</span><span>ОТМЕНА / 03</span></footer>
-</div></body></html>
+<dialog id="batchDialog"><form id="batchForm"><div class="section"><h2>Добавить списком</h2><button id="closeDialog" class="close" type="button" aria-label="Закрыть">×</button></div><label for="batchInput">По одному имени на строку</label><textarea id="batchInput" rows="7" placeholder="Анна&#10;Борис&#10;Вика"></textarea><p id="batchFeedback" class="feedback" role="status"></p><button class="primary" type="submit">Добавить участников</button></form></dialog>
+<script type="module" src="./arena-v5/garage.js?v=5"></script>
+</body>
+</html>
